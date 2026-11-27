@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Book Depot — 0-12 Standard, University, History, Novels &amp; Sacred Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Promo Strip -->
+  <div class="promo-bar" id="promoBar">
+    <div class="container promo-bar-inner">
+      <span>Free delivery on orders <strong>&#8377;499+</strong> &middot; Use code <button class="code-pill" data-promo="STUDENT10" title="Click to copy/apply STUDENT10">STUDENT10</button> for 10% student off &middot; <button class="code-pill" data-promo="DEPOT15" title="Click to copy/apply DEPOT15">DEPOT15</button> (15% off &#8377;1000+)</span>
+      <button class="promo-close" id="closePromoBtn" aria-label="Dismiss announcement">&times;</button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHomeBtn">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>College Book Depot</strong>
+          <small>0-12 &middot; University &middot; Classics &amp; Sacred</small>
+        </span>
+      </a>
+
+      <!-- Smart Search Box -->
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search by title, author, Class 0-12, ISBN, or subject..."
+          autocomplete="off"
+          aria-label="Search books"
+        />
+        <button class="search-clear hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+        <div class="search-suggestions hidden" id="searchSuggestions" role="listbox"></div>
+      </div>
+
+      <!-- Header Actions -->
+      <nav class="header-actions" aria-label="Store tools">
+        <button class="btn-icon-text hide-mobile" id="openBundleBtn" title="Build a 0-12 or Semester Book Pack">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <span>Class Pack</span>
+        </button>
+        <button class="btn-icon-text hide-mobile" id="openBuybackBtn" title="Sell or trade old textbooks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Sell Books</span>
+        </button>
+        <button class="btn-icon-text" id="openOrdersBtn" title="View & track orders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span class="hide-sm">Orders</span>
+        </button>
+        <button class="btn-icon-text" id="openWishlistBtn" title="Saved wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="btn-cart" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle Day or Night theme" title="Switch Day / Night Theme">
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-label" id="themeLabel">Night</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Quick Category Cards -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Trusted Academic &amp; General Bookstore</span>
+          <h1>Every Book for Every Learner — From Class 0 to University &amp; Beyond</h1>
+          <p>
+            Shop school textbooks (Nursery to 12th standard), university degrees, world &amp; Indian history,
+            bestselling novels, and sacred religious texts — new, pre-owned, or semester rental.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary">Browse All Books</a>
+            <button class="btn btn-secondary" id="heroBundleBtn">Build 0-12 Class Pack (12% Off)</button>
+            <button class="btn btn-ghost" id="heroBuybackBtn">Sell Old Books</button>
+          </div>
+          <div class="hero-trust">
+            <span>&#10003; Verified Editions</span>
+            <span>&#10003; UPI, Cards, NetBanking &amp; COD</span>
+            <span>&#10003; Save up to 50% on Used &amp; Rentals</span>
+          </div>
+        </div>
+
+        <div class="category-tiles" aria-label="Browse categories">
+          <button class="cat-tile" data-cat="school">
+            <span class="cat-emoji">&#127890;</span>
+            <div>
+              <strong>0-12 Standard</strong>
+              <small>Nursery to Class 12 &middot; NCERT/CBSE</small>
+            </div>
+          </button>
+          <button class="cat-tile" data-cat="university">
+            <span class="cat-emoji">&#127891;</span>
+            <div>
+              <strong>University Level</strong>
+              <small>Engg, Medical, Commerce, Law</small>
+            </div>
+          </button>
+          <button class="cat-tile" data-cat="history">
+            <span class="cat-emoji">&#127963;</span>
+            <div>
+              <strong>History Books</strong>
+              <small>World, Indian &amp; Ancient</small>
+            </div>
+          </button>
+          <button class="cat-tile" data-cat="novels">
+            <span class="cat-emoji">&#128214;</span>
+            <div>
+              <strong>Novels &amp; Fiction</strong>
+              <small>Classics, Sci-Fi &amp; Thrillers</small>
+            </div>
+          </button>
+          <button class="cat-tile" data-cat="religious">
+            <span class="cat-emoji">&#128330;</span>
+            <div>
+              <strong>Religious &amp; Sacred</strong>
+              <small>Gita, Quran, Bible, Philosophy</small>
+            </div>
+          </button>
+          <button class="cat-tile" data-cat="reference">
+            <span class="cat-emoji">&#128161;</span>
+            <div>
+              <strong>Study &amp; Reference</strong>
+              <small>Exams, Self-Help &amp; Dictionaries</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Filters -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Book categories">
+          <button class="tab-btn active" data-cat="all" role="tab" aria-selected="true">All Books</button>
+          <button class="tab-btn" data-cat="school" role="tab">0-12 Standard</button>
+          <button class="tab-btn" data-cat="university" role="tab">University</button>
+          <button class="tab-btn" data-cat="history" role="tab">History</button>
+          <button class="tab-btn" data-cat="novels" role="tab">Novels</button>
+          <button class="tab-btn" data-cat="religious" role="tab">Religious</button>
+          <button class="tab-btn" data-cat="reference" role="tab">Study &amp; Reference</button>
+        </div>
+
+        <!-- 0-12 Standard Sub-Filter Strip -->
+        <div class="standard-strip" id="standardStrip">
+          <span class="strip-label">Class / Standard:</span>
+          <div class="strip-pills" id="standardPills">
+            <button class="pill-btn active" data-std="all">All Classes</button>
+            <button class="pill-btn" data-std="0">Class 0 (Nursery/KG)</button>
+            <button class="pill-btn" data-std="1-5">Class 1 - 5</button>
+            <button class="pill-btn" data-std="6-8">Class 6 - 8</button>
+            <button class="pill-btn" data-std="9-10">Class 9 - 10</button>
+            <button class="pill-btn" data-std="11-12">Class 11 - 12</button>
+          </div>
+        </div>
+
+        <!-- Toolbar: Purchase Mode, Price, Rating, Sort -->
+        <div class="catalog-toolbar">
+          <div class="toolbar-left">
+            <div class="mode-switch" role="group" aria-label="Buying option">
+              <button class="mode-btn active" data-mode="new">New Copy</button>
+              <button class="mode-btn" data-mode="used">Used (Save ~45%)</button>
+              <button class="mode-btn" data-mode="rent">Semester Rent</button>
+            </div>
+            <span class="results-count" id="resultsCount">Showing 0 books</span>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="select-wrap">
+              <span>Price:</span>
+              <select id="priceFilter">
+                <option value="all">Any Price</option>
+                <option value="300">Under &#8377;300</option>
+                <option value="500">Under &#8377;500</option>
+                <option value="800">Under &#8377;800</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span>Rating:</span>
+              <select id="ratingFilter">
+                <option value="0">All Ratings</option>
+                <option value="4.5">4.5&#9733; &amp; up</option>
+                <option value="4.8">4.8&#9733; &amp; up</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span>Sort:</span>
+              <select id="sortFilter">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+                <option value="discount">Biggest Discount</option>
+              </select>
+            </label>
+
+            <button class="btn-reset hidden" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="books-grid" id="booksGrid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">&#128218;</div>
+          <h3>No matching books found</h3>
+          <p>Try clearing your search term or resetting the category and price filters.</p>
+          <button class="btn btn-primary" id="emptyResetBtn">Show All Books</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Features Strip -->
+    <section class="features-strip">
+      <div class="container features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">&#128230;</span>
+          <h4>0-12 &amp; Semester Bundles</h4>
+          <p>Grab a complete class or university semester set in one click with an automatic 12% bundle discount.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#128179;</span>
+          <h4>Flexible Payment Options</h4>
+          <p>Pay via UPI / QR Scan, Debit or Credit Cards, Net Banking, Digital Wallets, or Cash on Delivery.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#128260;</span>
+          <h4>Buy Used, Rent, or Sell Back</h4>
+          <p>Save up to 50% with quality-checked pre-owned books, semester rentals, or sell your old books for credit.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">&#127769;</span>
+          <h4>Comfortable Day &amp; Night Reading</h4>
+          <p>Switch between warm paper Day mode and eye-friendly Night mode anytime with automatic preference saving.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">College Book Depot</div>
+        <p class="footer-desc">
+          Your neighborhood &amp; online book depot for 0-12 school standards, university textbooks,
+          world history, timeless novels, and sacred texts.
+        </p>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="#catalog" data-footer-cat="school">0-12 Standard</a></li>
+          <li><a href="#catalog" data-footer-cat="university">University Level</a></li>
+          <li><a href="#catalog" data-footer-cat="history">History Books</a></li>
+          <li><a href="#catalog" data-footer-cat="novels">Novels &amp; Fiction</a></li>
+          <li><a href="#catalog" data-footer-cat="religious">Religious Books</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Customer Tools</h5>
+        <ul>
+          <li><button class="link-btn" id="footerBundleBtn">Class Bundle Builder</button></li>
+          <li><button class="link-btn" id="footerBuybackBtn">Sell Old Books (Buyback)</button></li>
+          <li><button class="link-btn" id="footerOrdersBtn">Track My Orders</button></li>
+          <li><button class="link-btn" id="footerWishlistBtn">Saved Wishlist</button></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support &amp; Coupons</h5>
+        <p class="footer-meta">Helpdesk: support@collegebookdepot.example</p>
+        <p class="footer-meta">Mon - Sat: 9:00 AM - 8:00 PM</p>
+        <p class="footer-meta">Student Code: <strong>STUDENT10</strong> &middot; Bulk: <strong>DEPOT15</strong></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 College Book Depot. Built for students, readers &amp; lifelong learners.</span>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay -->
+  <div class="backdrop hidden" id="backdrop"></div>
+
+  <!-- Slide-over Cart Drawer -->
+  <aside class="drawer hidden" id="cartDrawer" aria-label="Shopping Cart" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <h3>Your Book Cart <span class="muted" id="cartHeaderCount">(0)</span></h3>
+      <button class="icon-close" data-close-drawer="cartDrawer" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="shipping-meter" id="shippingMeter">
+      <div class="shipping-meter-text" id="shippingMeterText">Add &#8377;499 for FREE delivery</div>
+      <div class="progress-track"><div class="progress-fill" id="shippingProgressFill" style="width: 0%"></div></div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="promo-box">
+        <input type="text" id="promoInput" placeholder="Promo code (e.g. STUDENT10)" aria-label="Promo code" />
+        <button class="btn btn-secondary btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="promo-chips">
+        <button class="chip-btn" data-apply-promo="STUDENT10">STUDENT10 (10% off)</button>
+        <button class="chip-btn" data-apply-promo="DEPOT15">DEPOT15 (15% off &#8377;1000+)</button>
+        <button class="chip-btn" data-apply-promo="WELCOME50">WELCOME50 (&#8377;50 off)</button>
+      </div>
+      <div class="promo-status hidden" id="promoStatus"></div>
+
+      <div class="cart-summary-rows" id="cartSummaryRows"></div>
+
+      <button class="btn btn-primary btn-block btn-lg" id="checkoutBtn">
+        Proceed to Checkout &amp; Payment
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-over Wishlist Drawer -->
+  <aside class="drawer hidden" id="wishlistDrawer" aria-label="Wishlist" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <h3>Saved Wishlist</h3>
+      <button class="icon-close" data-close-drawer="wishlistDrawer" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Book Detail & Look Inside Modal -->
+  <div class="modal hidden" id="bookDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" data-close-modal="bookDetailModal" aria-label="Close details">&times;</button>
+      <div id="bookDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Checkout & Payment Modal -->
+  <div class="modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card modal-xl">
+      <button class="modal-close" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+      <div class="checkout-header">
+        <h2 id="checkoutModalTitle">Checkout &amp; Payment</h2>
+        <div class="checkout-steps">
+          <span class="step-pill active" id="stepPill1">1. Address</span>
+          <span class="step-pill" id="stepPill2">2. Payment</span>
+          <span class="step-pill" id="stepPill3">3. Receipt</span>
+        </div>
+      </div>
+
+      <div class="checkout-body" id="checkoutBody">
+        <!-- Left column: Steps 1 & 2 -->
+        <div class="checkout-main" id="checkoutFormColumn">
+          <!-- Step 1: Address -->
+          <div id="checkoutStep1">
+            <h3>Delivery Address</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>Full Name *</span>
+                <input type="text" id="custName" placeholder="Aarav Sharma" required />
+              </label>
+              <label class="field">
+                <span>Phone Number *</span>
+                <input type="tel" id="custPhone" placeholder="9876543210" required />
+              </label>
+              <label class="field">
+                <span>Email (for invoice)</span>
+                <input type="email" id="custEmail" placeholder="student@example.com" />
+              </label>
+              <label class="field">
+                <span>PIN Code *</span>
+                <input type="text" id="custPincode" placeholder="110001" maxlength="10" required />
+              </label>
+              <label class="field field-full">
+                <span>Street Address / Hostel / Landmark *</span>
+                <input type="text" id="custAddress" placeholder="House No. 24, Sector 12, Near Main Library" required />
+              </label>
+              <label class="field">
+                <span>City *</span>
+                <input type="text" id="custCity" placeholder="New Delhi" required />
+              </label>
+              <label class="field">
+                <span>State</span>
+                <input type="text" id="custState" placeholder="Delhi" />
+              </label>
+            </div>
+            <div class="form-error hidden" id="step1Error"></div>
+            <div class="step-actions">
+              <button class="btn btn-primary btn-lg" id="toPaymentStepBtn">Continue to Payment Methods &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Payment Methods -->
+          <div id="checkoutStep2" class="hidden">
+            <div class="step-back-row">
+              <button class="link-btn" id="backToAddressBtn">&larr; Edit Delivery Address</button>
+            </div>
+            <h3>Choose Payment Method</h3>
+
+            <div class="payment-tabs" role="tablist">
+              <button class="pay-tab active" data-pay="upi" role="tab">&#128241; UPI / QR</button>
+              <button class="pay-tab" data-pay="card" role="tab">&#128179; Card</button>
+              <button class="pay-tab" data-pay="netbanking" role="tab">&#127974; Net Banking</button>
+              <button class="pay-tab" data-pay="wallet" role="tab">&#128091; Wallets</button>
+              <button class="pay-tab" data-pay="cod" role="tab">&#128181; Cash on Delivery</button>
+            </div>
+
+            <!-- UPI Panel -->
+            <div class="pay-panel" id="payPanel-upi">
+              <div class="upi-box">
+                <div class="qr-card" aria-label="UPI Payment QR Code">
+                  <div id="upiQrSvg"></div>
+                  <small>Scan with GPay, PhonePe, Paytm, or BHIM</small>
+                </div>
+                <div class="upi-form">
+                  <p class="muted">Or enter your UPI ID to pay instantly:</p>
+                  <label class="field">
+                    <span>UPI ID / VPA</span>
+                    <input type="text" id="upiIdInput" placeholder="yourname@okaxis" value="student@upi" />
+                  </label>
+                  <div class="upi-apps">
+                    <button type="button" class="upi-app-chip" data-upi-suffix="@okicici">GPay</button>
+                    <button type="button" class="upi-app-chip" data-upi-suffix="@ybl">PhonePe</button>
+                    <button type="button" class="upi-app-chip" data-upi-suffix="@paytm">Paytm</button>
+                    <button type="button" class="upi-app-chip" data-upi-suffix="@upi">BHIM</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Panel -->
+            <div class="pay-panel hidden" id="payPanel-card">
+              <div class="card-preview" id="liveCardPreview">
+                <div class="card-preview-top">
+                  <span>COLLEGE BOOK DEPOT PAY</span>
+                  <span>VISA / RUPAY / MC</span>
+                </div>
+                <div class="card-preview-num" id="cardPreviewNumber">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</div>
+                <div class="card-preview-bottom">
+                  <div>
+                    <small>CARDHOLDER</small>
+                    <div id="cardPreviewName">STUDENT READER</div>
+                  </div>
+                  <div>
+                    <small>EXPIRES</small>
+                    <div id="cardPreviewExp">12/28</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="field field-full">
+                  <span>Card Number</span>
+                  <input type="text" id="cardNumberInput" placeholder="4532 8910 2345 4242" maxlength="19" />
+                </label>
+                <label class="field">
+                  <span>Name on Card</span>
+                  <input type="text" id="cardHolderInput" placeholder="Aarav Sharma" />
+                </label>
+                <div class="field-split">
+                  <label class="field">
+                    <span>Expiry (MM/YY)</span>
+                    <input type="text" id="cardExpiryInput" placeholder="12/28" maxlength="5" />
+                  </label>
+                  <label class="field">
+                    <span>CVV</span>
+                    <input type="password" id="cardCvvInput" placeholder="123" maxlength="4" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Net Banking Panel -->
+            <div class="pay-panel hidden" id="payPanel-netbanking">
+              <label class="field">
+                <span>Select Your Bank</span>
+                <select id="bankSelect">
+                  <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                  <option value="HDFC Bank">HDFC Bank</option>
+                  <option value="ICICI Bank">ICICI Bank</option>
+                  <option value="Axis Bank">Axis Bank</option>
+                  <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                  <option value="Punjab National Bank (PNB)">Punjab National Bank (PNB)</option>
+                </select>
+              </label>
+              <p class="muted small-note">Simulated instant bank authorization for quick checkout verification.</p>
+            </div>
+
+            <!-- Wallet Panel -->
+            <div class="pay-panel hidden" id="payPanel-wallet">
+              <div class="wallet-options">
+                <label class="radio-card"><input type="radio" name="walletChoice" value="Amazon Pay Balance" checked /> <span>Amazon Pay Balance</span></label>
+                <label class="radio-card"><input type="radio" name="walletChoice" value="Paytm Wallet" /> <span>Paytm Wallet</span></label>
+                <label class="radio-card"><input type="radio" name="walletChoice" value="PhonePe Wallet" /> <span>PhonePe Wallet</span></label>
+              </div>
+            </div>
+
+            <!-- COD Panel -->
+            <div class="pay-panel hidden" id="payPanel-cod">
+              <div class="cod-notice">
+                <strong>Cash / UPI on Delivery</strong>
+                <p>Pay in cash or scan our delivery partner's QR code when your books arrive. A small &#8377;25 COD handling fee applies.</p>
+              </div>
+            </div>
+
+            <div class="form-error hidden" id="step2Error"></div>
+            <div class="step-actions">
+              <button class="btn btn-primary btn-lg btn-block" id="placeOrderBtn">
+                Confirm &amp; Pay <span id="payBtnAmount">&#8377;0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Payment Show / Summary -->
+        <aside class="checkout-summary" id="checkoutSummaryColumn">
+          <h4>Payment Breakdown</h4>
+          <div class="checkout-items-mini" id="checkoutItemsMini"></div>
+          <div class="checkout-totals" id="checkoutTotals"></div>
+          <div class="secure-badge">&#128274; 100% Secure Payment &middot; Instant Invoice</div>
+        </aside>
+      </div>
+
+      <!-- Step 3: Receipt View -->
+      <div class="receipt-view hidden" id="checkoutReceiptView"></div>
+    </div>
+  </div>
+
+  <!-- Class / Semester Bundle Builder Modal -->
+  <div class="modal hidden" id="bundleModal" role="dialog" aria-modal="true" aria-labelledby="bundleTitle">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" data-close-modal="bundleModal" aria-label="Close class bundle">&times;</button>
+      <h2 id="bundleTitle">0-12 &amp; University Class Pack Builder</h2>
+      <p class="muted">Pick your standard or degree stream to assemble all essential books at once — get an automatic <strong>12% Bundle Savings</strong>.</p>
+      <div class="bundle-controls">
+        <label class="field">
+          <span>Select Standard / Stream</span>
+          <select id="bundleSelect">
+            <option value="0">Class 0 (Nursery / KG Starter Pack)</option>
+            <option value="1-5">Primary School (Class 1 - 5 Pack)</option>
+            <option value="6-8">Middle School (Class 6 - 8 Pack)</option>
+            <option value="9-10">Board Prep (Class 9 - 10 Pack)</option>
+            <option value="11-12">Senior Secondary (Class 11 - 12 Science &amp; CS)</option>
+            <option value="university-cs">University Computer Science Core</option>
+            <option value="university-commerce">University Commerce &amp; Economics</option>
+          </select>
+        </label>
+      </div>
+      <div class="bundle-list" id="bundleList"></div>
+      <div class="bundle-footer" id="bundleFooter"></div>
+    </div>
+  </div>
+
+  <!-- Sell / Buyback Old Books Modal -->
+  <div class="modal hidden" id="buybackModal" role="dialog" aria-modal="true" aria-labelledby="buybackTitle">
+    <div class="modal-card modal-md">
+      <button class="modal-close" data-close-modal="buybackModal" aria-label="Close book buyback">&times;</button>
+      <h2 id="buybackTitle">Sell Your Old Books</h2>
+      <p class="muted">Get an instant buyback offer for 0-12 textbooks, university editions, or novels.</p>
+      <form id="buybackForm" class="form-grid">
+        <label class="field field-full">
+          <span>Book Title *</span>
+          <input type="text" id="bbTitle" placeholder="e.g. Concepts of Physics Vol 1 & 2" required />
+        </label>
+        <label class="field">
+          <span>ISBN (Optional)</span>
+          <input type="text" id="bbIsbn" placeholder="978-..." />
+        </label>
+        <label class="field">
+          <span>Original MRP (&#8377;) *</span>
+          <input type="number" id="bbMrp" min="100" max="10000" value="500" required />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="bbCategory">
+            <option value="school">0-12 Standard</option>
+            <option value="university">University Textbook</option>
+            <option value="history">History</option>
+            <option value="novels">Novel</option>
+            <option value="religious">Religious</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Book Condition</span>
+          <select id="bbCondition">
+            <option value="like-new">Like New (No markings)</option>
+            <option value="good">Good (Clean pages, light wear)</option>
+            <option value="fair">Fair (Readable, minor notes)</option>
+          </select>
+        </label>
+        <div class="field-full">
+          <button type="submit" class="btn btn-primary btn-block">Calculate Instant Offer</button>
+        </div>
+      </form>
+      <div class="buyback-result hidden" id="buybackResult"></div>
+    </div>
+  </div>
+
+  <!-- Orders & Tracking Modal -->
+  <div class="modal hidden" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" data-close-modal="ordersModal" aria-label="Close orders">&times;</button>
+      <h2 id="ordersTitle">My Orders &amp; Tracking</h2>
+      <div id="ordersListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

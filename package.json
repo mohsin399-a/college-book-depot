@@ -1,0 +1,12 @@
+{
+  "name": "college-book-depot",
+  "version": "1.0.0",
+  "description": "College Book Depot - Online bookstore for 0-12 Standard, University, History, Novels, Religious and Reference books.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "keywords": ["bookstore", "ecommerce", "books", "education"],
+  "license": "MIT"
+}
